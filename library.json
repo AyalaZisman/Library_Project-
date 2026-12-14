@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "isbn": "1597845454545",
+      "title": "nkj",
+      "author": "jij",
+      "pages": 15,
+      "category": "fiction",
+      "is_available": true
+    },
+    {
+      "isbn": "1234567891213",
+      "title": "true",
+      "author": "May",
+      "pages": 543,
+      "category": "science",
+      "is_available": false
+    }
+  ],
+  "users": [
+    {
+      "user_id": "12121212",
+      "name": "Tom",
+      "borrowed_isbns": []
+    },
+    {
+      "user_id": "214569874",
+      "name": "Noa",
+      "borrowed_isbns": [
+        "1234567891213"
+      ]
+    }
+  ]
+}
