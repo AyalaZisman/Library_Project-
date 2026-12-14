@@ -1,26 +1,63 @@
-Library Management System
-A Python-based command-line application for managing a library. The system allows users to add books and members, borrow and return books, search for books, and save library data in a JSON file.
-Project Overview
-This project was developed as part of a Python programming course.
-We chose Version 2 – Pydantic, which focuses on data validation, error handling, and separation of responsibilities between different modules.
-The application uses Pydantic models to validate user input and JSON data, ensuring that invalid data does not enter the system.
-Technologies
-Python
-Pydantic V2
-uv – Python package and project manager
-JSON – Data persistence
-Git & GitHub – Version control
-Features
-Book Management: Add books with ISBN, title, author, number of pages, and category.
-User Management: Add library users and track their borrowed books.
-Borrow Books: Borrow available books while enforcing borrowing limits.
-Return Books: Return borrowed books and update their availability.
-Available Books: Display all currently available books.
-Book Search: Search for books by title or author, regardless of letter case.
-Data Validation: Validate input using Pydantic, including ISBN format, required text fields, positive page counts, and allowed book categories.
-Error Handling: Handle validation errors and library rule violations without crashing the application.
-JSON Persistence: Save and load library data, including book availability and borrowing information.
-Project Structure
+# Library Management System
+
+## Project Overview
+
+This project is a command-line Library Management System developed in Python.
+
+The system allows users to manage books and library members, borrow and return books, search for books, and save and load library data using a JSON file.
+
+The project was developed as part of a Python programming course.
+
+## Project Version
+
+**Version 2 – Pydantic**
+
+This version uses Pydantic for data modeling, validation, and data integrity.
+
+## Team Members
+
+- Ayala Brandman
+- Bat Sheva Shachar
+
+## Features
+
+The system supports the following operations:
+
+1. Add a new book.
+2. Add a new library user.
+3. Borrow a book.
+4. Return a borrowed book.
+5. Display all available books.
+6. Search for books by title or author.
+7. Save library data and exit the application.
+
+### Data Validation
+
+Pydantic is used to validate user input and library data.
+
+Validation includes:
+
+- ISBN must contain exactly 13 digits.
+- Book title and author cannot be empty.
+- Page count must be a positive integer.
+- Book category must be one of: `fiction`, `science`, or `history`.
+- User ID and name cannot be empty.
+- Each user can borrow a maximum of 3 books.
+- Duplicate books and users are not allowed.
+
+Invalid inputs and failed operations are handled with appropriate error messages.
+
+## Technologies Used
+
+- Python
+- Pydantic
+- uv – Python project and dependency management
+- JSON – Data storage
+- Git and GitHub – Version control and collaboration
+
+## Project Structure
+
+```text
 library_project/
 │
 ├── library_app/
@@ -34,18 +71,53 @@ library_project/
 ├── uv.lock
 ├── README.md
 └── library.json
-Installation
-Make sure Python and uv are installed.
-Clone the repository:
+```
+
+## Code Organization
+
+The project is divided into four main modules, each with a specific responsibility:
+
+- **models.py** – Defines the Book, User, and LibraryData models using Pydantic, including field validation and data constraints.
+- **library.py** – Implements the library's business logic, including adding books and users, borrowing and returning books, searching, and checking availability.
+- **storage.py** – Handles saving and loading library data using JSON serialization and Pydantic validation.
+- **main.py** – Implements the command-line interface, displays the menu, receives user input, and connects the user to the library operations.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.13 or newer
+- uv
+
+### 1. Clone the Repository
+
+```powershell
 git clone https://github.com/AyalaZisman/Library_Project-.git
-Navigate to the project directory:
+```
+
+### 2. Navigate to the Project Directory
+
+```powershell
 cd Library_Project-
-Install project dependencies:
+```
+
+### 3. Install Dependencies
+
+```powershell
 uv sync
-Running the Application
-Run the application from the project root directory:
+```
+
+### 4. Run the Application
+
+```powershell
 uv run python -m library_app.main
-Library Menu
+```
+
+## Usage
+
+After running the application, the following menu will appear:
+
+```text
 ===== Library Menu =====
 1. Add book
 2. Add user
@@ -55,26 +127,31 @@ Library Menu
 6. Search books
 7. Save and exit
 ========================
-Code Organization
-The project is divided into separate modules, each responsible for a specific part of the application:
-models.py – Defines the Book, User, and LibraryData Pydantic models, including field validation and data constraints.
-library.py – Implements the Library class and manages business rules, including adding books and users, borrowing, returning, and searching.
-storage.py – Handles loading and saving library data using JSON and Pydantic serialization.
-main.py – Implements the command-line menu, handles user input, displays results, and manages exceptions.
-Team Members & Work Distribution
-The project was developed by:
-Ayala Brandman – Implemented the Pydantic data models (models.py) and the command-line interface (main.py).
-Bat Sheva Shachar– Implemented the library business logic (library.py) and data persistence (storage.py).
+```
 
+Enter the number corresponding to the desired operation and follow the instructions.
 
-Both parts were integrated into a single Library Management System.
-Data Storage
+## Data Storage
+
 Library data is stored in a JSON file.
-The application supports:
-Loading existing library data when starting.
-Initializing an empty library if the data file does not exist.
-Validating loaded data using Pydantic.
-Saving books, users, and borrowing information when exiting the application.
-Version
-Version 2 – Pydantic Implementation
-This version emphasizes data validation, structured error handling, and separation between data models, business logic, storage, and user interface.
+
+- Existing data is loaded when the application starts.
+- Changes are saved when the user selects **Save and exit**.
+- If the data file does not exist, the application starts with an empty library.
+- Invalid or corrupted data is handled without unexpectedly overwriting the existing file.
+
+## Division of Work
+
+The project was developed collaboratively, with responsibilities divided as follows:
+
+### Ayala Brandman
+- **Task 1 – Data Models:** Implemented `models.py`, including the Book, User, and LibraryData models, Pydantic validation, field constraints, and data integrity.
+- **Task 4 – User Interface:** Implemented `main.py`, including the command-line menu, user input handling, interaction with the library, and error handling.
+
+### Bat Sheva Shachar
+- **Task 2 – Library Logic:** Implemented `library.py`, including the library operations and business rules for managing books and users, borrowing, returning, and searching.
+- **Task 3 – Data Storage:** Implemented `storage.py`, including saving and loading library data using JSON and Pydantic serialization and validation.
+
+## GitHub Repository
+
+[Library Management System – GitHub](https://github.com/AyalaZisman/Library_Project-.git)
